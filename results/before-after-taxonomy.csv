@@ -1,0 +1,10 @@
+Run,File name,Team,Doc type,Owner,Sensitivity,Needs review,Review reason,Summary
+Run 1 - no taxonomy,02 onboarding guide OLD v1.txt,People,How-to,Unknown,Internal,Yes,,This document outlines the onboarding process for new employees.
+Run 1 - no taxonomy,05 Salary Bands 2026 CONFIDENTIAL.txt,People,Policy,People Team,Confidential,Yes,,Salary bands for various roles within the organization for 2026.
+Run 1 - no taxonomy,04 Support Ticket Process.txt,Support,How-to,Daniel Ionescu,Internal,Yes,,This document outlines the ticket handling process for Support.
+Run 2 - taxonomy with definitions,02 onboarding guide OLD v1.txt,Customer Success,How-to,Unknown,Internal,Yes,,Step-by-step instructions for customer onboarding process.
+Run 2 - taxonomy with definitions,05 Salary Bands 2026 CONFIDENTIAL.txt,People,Reference,People Team,Confidential,Yes,,Salary bands for various roles in 2026.
+Run 2 - taxonomy with definitions,04 Support Ticket Process.txt,Support,How-to,Daniel Ionescu (Support Lead),Internal,Yes,,Instructions on how Support handles tickets.
+Run 3 - taxonomy + confidence,02 onboarding guide OLD v1.txt,Customer Success,How-to,Unknown,Internal,Yes,"Outdated (6+ months), Owner unknown, AI unsure: Mentions onboarding but does not specify if it is for customers or internally.",Step-by-step instructions for customer onboarding process.
+Run 3 - taxonomy + confidence,05 Salary Bands 2026 CONFIDENTIAL.txt,People,Reference,People Team,Confidential,Yes,Outdated (6+ months),Salary bands for various roles in 2026.
+Run 3 - taxonomy + confidence,04 Support Ticket Process.txt,Support,How-to,Daniel Ionescu (Support Lead),Internal,Yes,Outdated (6+ months),Instructions on how Support handles tickets.

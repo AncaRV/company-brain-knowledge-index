@@ -1,0 +1,13 @@
+File name,Team,Doc type,Owner,Sensitivity,Last reviewed,Needs review,Review reason,Summary
+12 Apartment Purchase Agreement.txt,Legal & Finance,Contract,Finance,Confidential,2026-11-20,No,None,This is a draft purchase agreement for an apartment to be used as a relocation flat for new employees.
+11 Apartment Rental Agreement.txt,People,Contract,People Team,Confidential,2026-06-10,Yes,Outdated (6+ months),This is a rental agreement for a relocation flat for new employees.
+10 Contract Template v2.txt,Legal & Finance,Contract,Unknown,Confidential,2025-04-02,Yes,"Outdated (6+ months), Owner unknown, AI unsure: The document is a draft and contains a TODO regarding its status compared to the customer template.",This is a draft template for a partner agreement between Brightlane Software and a partner company.
+09 Customer Contract Template.txt,Sales,Contract,Sales Team,Confidential,2026-08-14,No,None,This is a template for a customer subscription agreement between Brightlane Software and the customer.
+02 onboarding guide OLD v1.txt,Customer Success,How-to,Unknown,Internal,2024-11-15,Yes,"Outdated (6+ months), Owner unknown, AI unsure: The document contains unclear references to outdated processes.",Draft onboarding steps for new customers.
+01 Customer Onboarding Guide.txt,Customer Success,How-to,Maria Pop,Internal,2026-10-02,No,None,This guide explains how a Customer Success Manager (CSM) onboards a new customer in the first 30 days.
+08 Sales Call Notes Acme.txt,Sales,Meeting notes,Lena,Internal,2026-12-03,No,None,Notes from a call with Acme GmbH regarding their interest in the Business plan.
+07 Escalation Guide.txt,Customer Success,How-to,Maria Pop,Internal,2025-02-18,Yes,Outdated (6+ months),Instructions on when and how to escalate customer issues.
+06 Remote Work Policy.txt,People,Policy,People Team,Internal,2026-03-01,Yes,Outdated (6+ months),This document outlines the remote work policy for employees.
+05 Salary Bands 2026 CONFIDENTIAL.txt,People,Reference,People Team,Confidential,2026-01-15,Yes,Outdated (6+ months),Salary bands for various positions in 2026.
+04 Support Ticket Process.txt,Support,How-to,Daniel Ionescu (Support Lead),Internal,2025-01-10,Yes,Outdated (6+ months),Instructions on how Support handles tickets and prioritizes issues.
+03 Pricing FAQ.txt,Sales,FAQ,Sales Team,Public,2026-09-20,No,None,Frequently asked questions about pricing plans and options.
