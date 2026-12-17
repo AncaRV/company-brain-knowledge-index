@@ -1,0 +1,289 @@
+{
+  "name": "Weekly review reminders",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a015a16b-5179-456a-9870-2bde13da4509",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE",
+          "mode": "list",
+          "cachedResultName": "Knowledge Index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Needs review",
+              "lookupValue": "Yes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -112
+      ],
+      "id": "e145763c-4e6c-4597-baad-f22cc054f0e8",
+      "name": "Docs needing review",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE",
+          "mode": "list",
+          "cachedResultName": "Knowledge Index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1504718021,
+          "mode": "list",
+          "cachedResultName": "Owners",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit#gid=1504718021"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        112
+      ],
+      "id": "3abd6172-2a8d-47bf-9d90-7e18c7e5e187",
+      "name": "Owners",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "Owner",
+        "joinMode": "enrichInput1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "a4649c5a-c239-464a-8d1e-a3c29f883f17",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "407241b3-5147-46c5-bbee-cd45ed51660a",
+              "name": "Email",
+              "value": "={{ $('Owners').all().find(o => String(o.json.Owner).trim() === String($json.Owner).trim())?.json.Email || 'anca.r.vircolici+knowledge@gmail.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "0f30d39d-5b91-4b92-91a5-dd01a10c02b3",
+              "name": "Owner",
+              "value": "={{ $json.Owner }}",
+              "type": "string"
+            },
+            {
+              "id": "605bd638-bcb4-4337-84ca-c377bfaa2f34",
+              "name": "Line",
+              "value": "={{ '- ' + $json['File name'] + ': ' + $json['Review reason'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "239e1fb9-8160-4d1f-8dcf-e48993d5dc5e",
+      "name": "Prepare email lines"
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "Line",
+              "separateBy": "\n"
+            }
+          ]
+        },
+        "fieldsToSplitBy": "Email, Owner",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "e9f0aba4-04c5-43cd-a21b-08581efb5b88",
+      "name": "Group by owner"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Knowledge review: {{ $json.Owner }}, you have documents to check",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Owner }},  \n\nThese documents in the company knowledge base need your review:\n{{ $json.concatenated_Line }}  \n\nPlease update each one, or confirm it is still correct, and change its \"Last reviewed\" date. \nQuestions? Reply to this email.  \n\nKnowledge Index bot",
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "47ebf271-ac70-42b0-aeda-7fa4970225e3",
+      "name": "Send reminder",
+      "webhookId": "c6027cc4-b627-4e3b-86a6-067b7e9fce07",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Docs needing review",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Owners",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Docs needing review": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owners": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Prepare email lines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare email lines": {
+      "main": [
+        [
+          {
+            "node": "Group by owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group by owner": {
+      "main": [
+        [
+          {
+            "node": "Send reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7fa25508-1aca-446a-aeb1-ab555d0ff3ef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f55e9a439dd547a90a4557175dda27cb4298efd93bdeb288df28061c85398992"
+  },
+  "nodeGroups": [],
+  "id": "9cHWPWFxWcdot73e",
+  "tags": []
+}

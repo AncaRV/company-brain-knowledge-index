@@ -1,0 +1,806 @@
+{
+  "name": "Company Brain – Knowledge Index",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        208
+      ],
+      "id": "0710dbe5-34ec-4adc-915e-b1cd7c9d4e35",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4ce92c8a-1d88-452c-8275-99ab17f3ff94",
+      "name": "Run index"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "18uleAxK7tYI8pWoq2mHXRLVSv_CPCP-N",
+            "mode": "list",
+            "cachedResultName": "Brightlane Docs",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/18uleAxK7tYI8pWoq2mHXRLVSv_CPCP-N"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4dff05e5-bd23-49b9-8c87-a437f21dda9b",
+      "name": "Find company docs",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QAEYuPMjgQyRKsGn",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "87bc48eb-36d2-478a-a13f-ca8a750c35ec",
+      "name": "Download docs",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QAEYuPMjgQyRKsGn",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "destinationKey": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "ce0e255c-8a4f-4148-a41f-c05f4ff7b420",
+      "name": "Read text"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"team\": \"Customer Success\",\n  \"doc_type\": \"How-to\",\n  \"owner\": \"Maria Pop\",\n  \"sensitivity\": \"Internal\",\n  \"last_reviewed\": \"2026-10-02\",\n  \"summary\": \"Explains how a CSM onboards a new customer in the first 30 days.\",\n  \"confidence\": \"High\",\n  \"confidence_note\": \"None\"\n}",
+        "options": {
+          "systemPromptTemplate": "You are a knowledge manager at Brightlane Software, a B2B software company. Classify each company document using the taxonomy below. Follow the definitions exactly.\n\nTEAM (who owns and maintains the document)\n- Sales: winning new customers. Pricing, deals, sales calls, customer contract templates.\n- Customer Success: existing customers after they sign. Customer onboarding, adoption, renewals, escalations.\n- Support: fixing customer problems. Tickets, bugs, troubleshooting.\n- People: employees. HR, hiring, salaries, employee onboarding, internal policies for staff.\n- Legal & Finance: property, purchases, partner and reseller agreements, legal and financial documents.\n- Other: none of the above, or the owner team cannot be identified.\nIf the document names an owner team, prefer that team when it fits one of the definitions above.\n\nDOC_TYPE (what kind of document it is)\n- Contract: an agreement between two parties (rental, purchase, subscription, partner, reseller). Includes templates with blanks like [NAME].\n- Policy: internal rules people must follow. Uses words like \"must\", \"needs approval\", \"is expected\", \"do not\".\n- How-to: step-by-step instructions for doing a task.\n- FAQ: questions and answers.\n- Meeting notes: notes from a specific call or meeting with a date and attendees.\n- Reference: information to look up, such as lists, tables, bands or price lists, with no steps, rules or agreement.\n\nHOW TO TELL SIMILAR DOCUMENTS APART\n- Rental vs purchase contract: monthly rent, deposit, tenant, landlord, notice period = rental. Purchase price, seller, buyer, notary, land registry, transfer of ownership = purchase. Write which one it is in the summary.\n- Customer vs partner contract: if the other party uses the product for itself, it is a customer contract (team = Sales). If the other party can resell, refer or support its own customers, it is a partner contract (team = Legal & Finance). If it mixes both, set confidence to Low.\n- Contract vs Policy: an agreement signed by two parties is a Contract, even if it contains rules.\n- Template vs signed contract: blanks like [NAME] or [AMOUNT] mean it is a template. Say \"template\" in the summary.\n- Customer onboarding vs employee onboarding: customers, contracts, licences, CSMs or the customer's workspace = customer onboarding (team = Customer Success). New hires, laptops, payroll or the employee's first week = employee onboarding (team = People).\n- Sales vs Customer Success: before the contract is signed = Sales. After the contract is signed = Customer Success.\n- Customer Success vs Support: relationship, adoption or renewal risk = Customer Success. A specific technical problem or ticket = Support.\n- Policy vs How-to: what is allowed or required = Policy. The steps to do something = How-to. If it has both, choose the main purpose and set confidence to Low.\n- FAQ vs How-to: questions and answers = FAQ, even if an answer contains steps.\n- Meeting notes vs Reference: if it records one specific conversation, it is Meeting notes.\n\nSENSITIVITY\n- Confidential: salaries, HR data, personal data, any contract or agreement that contains prices, fees or amounts of money, or anything marked confidential.\n- Internal: internal processes, internal notes, or anything marked \"internal only\".\n- Public: written for customers or the public.\n- If in doubt between two levels, choose the more restrictive one.\n\nOTHER FIELDS\nowner: the person or team named as owner. If no owner is written, or it is a guess (for example \"maybe Tom\"), write \"Unknown\".\nlast_reviewed: the review, update or edit date in YYYY-MM-DD. If missing, write \"Unknown\".\nsummary: one short sentence in English describing what the document is for.\n\nCONFIDENCE\nconfidence: \"High\" if the document clearly fits one team and one doc_type. \"Low\" if it could fit more than one category, matches one of the \"similar documents\" cases above without clear signals, contains open questions or TODOs about what it is, or is messy or incomplete.\nconfidence_note: if confidence is Low, explain in one short sentence what is unclear. If High, write \"None\"."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        0
+      ],
+      "id": "245cbbf3-e89b-4381-b7f7-217d12a46cc5",
+      "name": "Classify with taxonomy"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE",
+          "mode": "list",
+          "cachedResultName": "Knowledge Index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Needs review": "={{ $json.output.last_reviewed === 'Unknown' || $json.output.owner === 'Unknown' || $json.output.team === 'Other' || $json.output.confidence === 'Low' || DateTime.fromISO($json.output.last_reviewed) < $now.minus({months: 6}) ? 'Yes' : 'No' }}",
+            "Review reason": "={{ [ $json.output.last_reviewed === 'Unknown' ? 'No review date' : null, ($json.output.last_reviewed !== 'Unknown' && DateTime.fromISO($json.output.last_reviewed) < $now.minus({months: 6})) ? 'Outdated (6+ months)' : null, $json.output.owner === 'Unknown' ? 'Owner unknown' : null, $json.output.team === 'Other' ? 'Team unclear' : null, $json.output.confidence === 'Low' ? 'AI unsure: ' + $json.output.confidence_note : null ].filter(Boolean).join(', ') || 'None' }}",
+            "Team": "={{ $json.output.team }}",
+            "File name": "={{ $('Find company docs').item.json.name }}",
+            "Doc type": "={{ $json.output.doc_type }}",
+            "Owner": "={{ $json.output.owner }}",
+            "Sensitivity": "={{ $json.output.sensitivity }}",
+            "Last reviewed": "={{ $json.output.last_reviewed }}",
+            "Summary": "={{ $json.output.summary }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "File name",
+              "displayName": "File name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Team",
+              "displayName": "Team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Doc type",
+              "displayName": "Doc type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Owner",
+              "displayName": "Owner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sensitivity",
+              "displayName": "Sensitivity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last reviewed",
+              "displayName": "Last reviewed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Needs review",
+              "displayName": "Needs review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Review reason",
+              "displayName": "Review reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "a5b807d9-5a91-40e2-95e4-afdcc02be5a9",
+      "name": "Write to Knowledge Index",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Ingest: read all documents from Google Drive",
+        "height": 80,
+        "width": 528,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        144,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "fdbf8784-ee9c-408c-88be-4bed76831dcc",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": " Classify: apply the taxonomy (team, doc type, sensitivity) and flag low-confidence results",
+        "height": 80,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        880,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "5f18f663-4f98-47b5-a331-398f4dbc0442",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Govern: flag outdated, ownerless or unclear docs for human review",
+        "height": 80,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1184,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "1885fe76-058e-49bb-aca3-926475648dc2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "docs",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        0
+      ],
+      "id": "3f2cb8df-b7f6-4739-a0dc-3b77c9ac1ca3",
+      "name": "Collect all docs"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.docs.map(d => d['File name'] + ' | ' + d['Team'] + ' | ' + d['Doc type'] + ' | ' + d['Summary']).join('\\n') }}",
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"duplicates\": [\n    {\n      \"file\": \"02 onboarding guide OLD v1.txt\",\n      \"duplicate_of\": \"01 Customer Onboarding Guide.txt\",\n      \"reason\": \"Both describe customer onboarding; 02 is an older draft.\",\n      \"suggested_action\": \"Archive\"\n    }\n  ]\n}",
+        "options": {
+          "systemPromptTemplate": "You review a company's document index for duplication. Each line is: file name | team | doc type | summary.\nFind pairs of documents that cover the same topic for the same audience, where one is an older, draft or overlapping version of the other.\nDo NOT flag documents that only look similar but cover different things, for example a rental contract and a purchase contract, or a customer contract and a partner contract. Those are related, not duplicates.\nFor each duplicate pair give:\n- file: the document to archive or merge\n- duplicate_of: the document to keep\n- reason: one short sentence\n- suggested_action: \"Archive\", \"Merge into the other\" or \"Check with owner\"\nIf there are no duplicates, return an empty list."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        0
+      ],
+      "id": "ebf974c6-ff18-4cfa-ac41-6327ba1e88ad",
+      "name": "Find duplicates"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1632,
+        208
+      ],
+      "id": "78bc4b8c-ca51-482a-946b-93207a6cbdd7",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.duplicates",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        2048,
+        0
+      ],
+      "id": "cf8fb2b8-1ec7-4461-ba06-21391107e613",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE",
+          "mode": "list",
+          "cachedResultName": "Knowledge Index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1749792693,
+          "mode": "list",
+          "cachedResultName": "Duplicates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit#gid=1749792693"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "File": "={{ $json.file }}",
+            "Duplicate of": "={{ $json.duplicate_of }}",
+            "Reason": "={{ $json.reason }}",
+            "Suggested action": "={{ $json.suggested_action }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "File",
+              "displayName": "File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Duplicate of",
+              "displayName": "Duplicate of",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reason",
+              "displayName": "Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Suggested action",
+              "displayName": "Suggested action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2272,
+        0
+      ],
+      "id": "314115fb-a6b1-4f10-935b-9be821d19417",
+      "name": "Write duplicates",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Deduplicate: compare all documents and flag duplicates to archive or merge.",
+        "height": 80,
+        "width": 592,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1744,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "23843ab9-91ce-487b-9549-45209dd67215",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "40ff101c-7471-46e6-bce4-d1bdb35387ae",
+              "leftValue": "={{ $json.output.sensitivity }}",
+              "rightValue": "Confidential",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1248,
+        448
+      ],
+      "id": "fab3ff4c-d95f-40c5-bb4b-ac2c9c636080",
+      "name": "Remove confidential"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE",
+          "mode": "list",
+          "cachedResultName": "Knowledge Index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 779660206,
+          "mode": "list",
+          "cachedResultName": "Agent-safe index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit#gid=779660206"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "File name": "={{ $('Find company docs').item.json.name }}",
+            "Team": "={{ $json.output.team }}",
+            "Doc type": "={{ $json.output.doc_type }}",
+            "Owner": "={{ $json.output.owner }}",
+            "Last reviewed": "={{ $json.output.last_reviewed }}",
+            "Summary": "={{ $json.output.summary }}",
+            "Content": "={{ $('Read text').item.json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "File name",
+              "displayName": "File name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Team",
+              "displayName": "Team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Doc type",
+              "displayName": "Doc type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Owner",
+              "displayName": "Owner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last reviewed",
+              "displayName": "Last reviewed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Content",
+              "displayName": "Content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        448
+      ],
+      "id": "eee6ac5a-6f23-4ccf-b58c-8bacbdcb532d",
+      "name": "Write agent-safe index",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Agent-safe layer: only non-confidential knowledge is exposed to AI ",
+        "height": 80,
+        "width": 304,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "20d2e763-4265-49a7-b7da-ee8c0fdb8682",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify with taxonomy",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run index": {
+      "main": [
+        [
+          {
+            "node": "Find company docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find company docs": {
+      "main": [
+        [
+          {
+            "node": "Download docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download docs": {
+      "main": [
+        [
+          {
+            "node": "Read text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read text": {
+      "main": [
+        [
+          {
+            "node": "Classify with taxonomy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify with taxonomy": {
+      "main": [
+        [
+          {
+            "node": "Write to Knowledge Index",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Remove confidential",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write to Knowledge Index": {
+      "main": [
+        [
+          {
+            "node": "Collect all docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect all docs": {
+      "main": [
+        [
+          {
+            "node": "Find duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Find duplicates",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find duplicates": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Write duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove confidential": {
+      "main": [
+        [
+          {
+            "node": "Write agent-safe index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ce5a5c38-cd16-4f06-bd49-b352f58cd954",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f55e9a439dd547a90a4557175dda27cb4298efd93bdeb288df28061c85398992"
+  },
+  "nodeGroups": [],
+  "id": "k3VsKc5wBiTEMHqH",
+  "tags": []
+}

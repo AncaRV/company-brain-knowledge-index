@@ -1,0 +1,81 @@
+{
+  "name": "Company Brain MCP",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "e9c618a2-1a78-431c-b4d4-d8c97d94734c"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a30c4b69-8996-4262-b623-1d15d5c8f332",
+      "name": "MCP Server Trigger",
+      "webhookId": "e9c618a2-1a78-431c-b4d4-d8c97d94734c"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search Brightlane's company knowledge base. Returns non-confidential company documents with team, doc type, owner, last reviewed date, summary and full content. Use it to answer questions about Brightlane processes, policies and pricing. Confidential documents such as salaries and contracts are never included.",
+        "documentId": {
+          "__rl": true,
+          "value": "1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE",
+          "mode": "list",
+          "cachedResultName": "Knowledge Index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 779660206,
+          "mode": "list",
+          "cachedResultName": "Agent-safe index",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BImjYGsYk4fEtWvq_pQGoej3Z0HmbO6HTZ5nzd24SsE/edit#gid=779660206"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        208
+      ],
+      "id": "b240599c-2e00-4abf-8760-c020ba306b5c",
+      "name": "company_knowledge",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "company_knowledge": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1b8b64a8-43dd-4b00-a700-9013bb1490db",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f55e9a439dd547a90a4557175dda27cb4298efd93bdeb288df28061c85398992"
+  },
+  "nodeGroups": [],
+  "id": "0DFw46DpnuzKWTJ5",
+  "tags": []
+}
