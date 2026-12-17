@@ -1,0 +1,18 @@
+Agreement template v2 - draft
+last edited 2025-04-02
+
+This Agreement is between Brightlane Software GmbH ("Brightlane") and [COMPANY NAME] ("the Partner").
+
+1. Subscription / Resale
+The Partner may use the Business plan and may also resell Brightlane subscriptions to its own customers.
+
+2. Fees
+The Partner pays [AMOUNT] EUR per user per month. For resold subscriptions, the Partner receives a [PERCENT]% discount.
+
+3. Term
+12 months, renews automatically unless cancelled 30 days before the end date.
+
+4. Support
+Brightlane supports the Partner. The Partner supports its own customers (first-line support).
+
+TODO: check with Legal if this replaces the customer template or is separate??

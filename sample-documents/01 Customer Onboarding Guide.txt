@@ -1,0 +1,16 @@
+Brightlane Software - Customer Onboarding Guide
+Owner: Maria Pop (Customer Success)
+Last reviewed: 2026-10-02
+
+Purpose
+This guide explains how a Customer Success Manager (CSM) onboards a new customer in the first 30 days.
+
+Steps
+1. Kick-off call within 3 working days of contract signature. Agree goals and success metrics.
+2. Create the customer workspace and invite the customer admin.
+3. Run two training sessions: one for admins, one for end users.
+4. Check usage at day 14. If fewer than 50% of licences are active, book a follow-up call.
+5. Day 30 review: confirm goals are on track and hand over to the regular CSM rhythm.
+
+Where to log activity
+Log every call and decision in the CRM, on the customer's account record.

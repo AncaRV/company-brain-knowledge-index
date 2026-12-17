@@ -1,0 +1,22 @@
+Brightlane Software - Customer Subscription Agreement (TEMPLATE)
+Owner: Sales Team
+Last reviewed: 2026-08-14
+
+This Agreement is between Brightlane Software GmbH ("Brightlane") and [CUSTOMER NAME] ("the Customer").
+
+1. Subscription
+The Customer subscribes to the [Starter / Business / Enterprise] plan for [NUMBER] users.
+
+2. Fees
+The Customer pays [AMOUNT] EUR per user per month, billed [monthly / annually].
+
+3. Term
+The Agreement starts on [START DATE] and runs for 12 months. It renews automatically unless the Customer cancels 30 days before the end date.
+
+4. Support
+Brightlane provides support according to the Support Ticket Process (P1 response within 1 hour).
+
+5. Data
+Customer data is stored in the EU.
+
+Signed: ________ (Brightlane)   ________ (Customer)

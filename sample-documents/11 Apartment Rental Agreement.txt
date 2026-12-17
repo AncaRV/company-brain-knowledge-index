@@ -1,0 +1,22 @@
+Apartment Rental Agreement - Relocation flat for new employees
+Owner: People Team
+Last reviewed: 2026-06-10
+
+Landlord: Hausverwaltung Isar GmbH (fictional)
+Tenant: Brightlane Software GmbH
+Property: 2-room apartment, Beispielstrasse 12, 81677 Munich (fictional address)
+
+1. Purpose
+Brightlane rents this apartment to house new employees who relocate to Munich, for up to 3 months each.
+
+2. Rent
+Monthly rent: 1,450 EUR plus 250 EUR utilities. Paid by the 3rd of each month.
+
+3. Deposit
+Deposit: 4,350 EUR (3 months' rent), returned at the end of the tenancy.
+
+4. Term
+Starts 1 July 2026, fixed term of 24 months. Notice period: 3 months.
+
+5. Rules
+No smoking. Employees staying in the flat must follow the house rules.

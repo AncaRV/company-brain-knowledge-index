@@ -1,0 +1,11 @@
+call w/ Acme GmbH - 3 Dec
+Owner: Lena (Sales)
+Last reviewed: 2026-12-03
+
+- they use spreadsheets + email for everything, very manual
+- interested in Business plan, ~40 users
+- worried about data stored in EU -> confirm with Security
+- decision maker = Head of Ops (Jonas), budget approved Q1
+- next step: demo on 10 Dec, send security docs before
+
+Internal only - do not forward to the customer.

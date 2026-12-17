@@ -1,0 +1,22 @@
+Apartment Purchase Agreement - draft for review
+Owner: Finance
+Last reviewed: 2026-11-20
+
+Seller: Max Beispiel (fictional)
+Buyer: Brightlane Software GmbH
+Property: 2-room apartment, Beispielstrasse 14, 81677 Munich (fictional address)
+
+1. Purpose
+Brightlane buys this apartment to use as a permanent relocation flat for new employees.
+
+2. Purchase price
+Purchase price: 520,000 EUR. Notary and land registry fees are paid by the Buyer.
+
+3. Payment
+The full price is paid to the notary's escrow account within 30 days of signing.
+
+4. Transfer of ownership
+Ownership transfers when the Buyer is entered in the land registry (Grundbuch).
+
+5. Condition
+The apartment is sold as seen. The Seller confirms there are no known hidden defects.

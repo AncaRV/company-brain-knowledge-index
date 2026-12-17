@@ -1,0 +1,15 @@
+How Support handles tickets
+Owner: Daniel Ionescu (Support Lead)
+Last reviewed: 2025-01-10
+
+Priority levels
+- P1: product down for all users. Respond within 1 hour, update every 2 hours.
+- P2: major feature broken. Respond within 4 hours.
+- P3: question or minor bug. Respond within 1 working day.
+
+Process
+1. Tag the ticket with the product area and priority.
+2. Try to reproduce the issue in the test environment.
+3. If it is a bug, create an engineering issue and link it to the ticket.
+4. Tell the customer what happens next and when they will hear back.
+5. Close the ticket only after the customer confirms it is solved.

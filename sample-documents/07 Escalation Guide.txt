@@ -1,0 +1,14 @@
+Escalation guide - Customer Success
+Owner: Maria Pop (Customer Success)
+Last reviewed: 2025-02-18
+
+When to escalate
+- The customer mentions cancelling or not renewing.
+- A P1 support ticket is open for more than 1 day.
+- The customer's executive sponsor leaves the company.
+
+How to escalate
+1. Post in the #cs-escalations Slack channel with the account name, the risk and the renewal date.
+2. Tag your CS manager.
+3. Book an internal call within 2 working days to agree a recovery plan.
+4. Update the account's health score in the CRM to "At risk".
